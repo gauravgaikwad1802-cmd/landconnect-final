@@ -10,9 +10,6 @@ export const metadata: Metadata = {
   title: 'LandConnect - Verified Land Marketplace',
   description:
     'Verified Land Marketplace with Soil, Water & Sustainability Intelligence',
-  icons: {
-    icon: '/logo.svg',
-  },
 };
 
 export default function RootLayout({

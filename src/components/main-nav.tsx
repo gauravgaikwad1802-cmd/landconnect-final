@@ -10,7 +10,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { Button } from './ui/button';
-import { Menu, Sprout } from 'lucide-react';
+import { Menu } from 'lucide-react';
 
 export function MainNav() {
   const pathname = usePathname();
@@ -20,6 +20,8 @@ export function MainNav() {
     { href: '/marketplace', label: 'Marketplace' },
     { href: '/ai-center', label: 'AI Center' },
     { href: '/investment-analyzer', label: 'Investment Analyzer' },
+    { href: '/compare', label: 'Compare' },
+    { href: '/chat', label: 'Chat' },
   ];
   
   const allNavItems = [
@@ -43,7 +45,7 @@ export function MainNav() {
               href="/dashboard"
               className="flex items-center gap-2 text-lg font-semibold mb-4"
             >
-              <img src="/logo.svg" alt="LandConnect Logo" className="h-6 w-6" />
+              <Icons.logo className="h-6 w-6 text-primary" />
               <span>LandConnect</span>
             </Link>
             {allNavItems.map((item) => (
@@ -66,8 +68,8 @@ export function MainNav() {
           href="/dashboard"
           className="flex items-center gap-2 text-lg font-semibold"
         >
-          <img src="/logo.svg" alt="LandConnect Logo" className="h-6 w-6" />
-          <span className="sr-only">LandConnect</span>
+          <Icons.logo className="h-6 w-6 text-primary" />
+          <span className="font-bold text-primary">LandConnect</span>
         </Link>
         {navItems.map((item) => (
           <Link
@@ -75,7 +77,7 @@ export function MainNav() {
             href={item.href}
             className={cn(
               'transition-colors hover:text-foreground',
-              pathname === item.href
+              pathname.startsWith(item.href)
                 ? 'text-foreground'
                 : 'text-muted-foreground'
             )}

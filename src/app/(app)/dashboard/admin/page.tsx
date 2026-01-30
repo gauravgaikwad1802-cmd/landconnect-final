@@ -16,6 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { landListings } from '@/lib/data';
 import { CheckCircle, FileText, XCircle } from 'lucide-react';
+import Link from 'next/link';
 
 export default function AdminPortalPage() {
   const pendingListings = landListings.filter(
@@ -50,7 +51,11 @@ export default function AdminPortalPage() {
             <TableBody>
               {pendingListings.map((listing) => (
                 <TableRow key={listing.id}>
-                  <TableCell className="font-medium">{listing.title}</TableCell>
+                  <TableCell className="font-medium">
+                     <Link href={`/marketplace/${listing.id}`} className="hover:underline">
+                        {listing.title}
+                      </Link>
+                  </TableCell>
                   <TableCell className="hidden md:table-cell">{listing.owner.name}</TableCell>
                    <TableCell className="hidden md:table-cell">{listing.location}</TableCell>
                   <TableCell>

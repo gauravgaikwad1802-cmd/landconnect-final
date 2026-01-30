@@ -3,38 +3,32 @@ import {
   AvatarFallback,
   AvatarImage,
 } from '@/components/ui/avatar';
+import { landListings } from '@/lib/data';
 
 export function RecentSales() {
   const sales = [
     {
-      name: 'Sunita Sharma',
-      email: 'sunita.sharma@email.com',
-      amount: '+₹25,00,000',
-      avatar: 'https://picsum.photos/seed/u2/40/40',
-      fallback: 'SS'
+      buyer: landListings[3].owner,
+      land: landListings[0],
     },
     {
-      name: 'Ravi Kumar',
-      email: 'ravi.k@email.com',
-      amount: '+₹75,00,000',
-      avatar: 'https://picsum.photos/seed/u1/40/40',
-      fallback: 'RK'
+      buyer: landListings[0].owner,
+      land: landListings[1],
     },
-    
   ];
   return (
     <div className="space-y-8">
       {sales.map((sale, index) => (
         <div className="flex items-center" key={index}>
           <Avatar className="h-9 w-9">
-            <AvatarImage src={sale.avatar} alt="Avatar" />
-            <AvatarFallback>{sale.fallback}</AvatarFallback>
+            <AvatarImage src={sale.buyer.avatarUrl} alt="Avatar" />
+            <AvatarFallback>{sale.buyer.name.substring(0,2)}</AvatarFallback>
           </Avatar>
           <div className="ml-4 space-y-1">
-            <p className="text-sm font-medium leading-none">{sale.name}</p>
-            <p className="text-sm text-muted-foreground">{sale.email}</p>
+            <p className="text-sm font-medium leading-none">{sale.buyer.name}</p>
+            <p className="text-sm text-muted-foreground">{sale.land.title}</p>
           </div>
-          <div className="ml-auto font-medium">{sale.amount}</div>
+          <div className="ml-auto font-medium">+₹{sale.land.price.toLocaleString('en-IN')}</div>
         </div>
       ))}
     </div>
