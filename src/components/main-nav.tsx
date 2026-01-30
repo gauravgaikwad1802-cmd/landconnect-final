@@ -65,7 +65,7 @@ export function MainNav() {
       </Sheet>
       <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
         <Link
-          href="/dashboard"
+          href="/"
           className="flex items-center gap-2 text-lg font-semibold"
         >
           <Icons.logo className="h-6 w-6 text-primary" />
