@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "land-1",
+      "description": "Lush green farmland with rolling hills",
+      "imageUrl": "https://images.unsplash.com/photo-1734089915444-9c177bf449b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncmVlbiUyMGZhcm1sYW5kfGVufDB8fHx8MTc2OTc3MzE5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "green farmland"
+    },
+    {
+      "id": "land-2",
+      "description": "Expansive plot with a water body nearby",
+      "imageUrl": "https://images.unsplash.com/photo-1660729773115-3f65ebe0e5a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsYW5kJTIwd2F0ZXJ8ZW58MHx8fHwxNzY5NzczMTkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "land water"
+    },
+    {
+      "id": "land-3",
+      "description": "Dry, arid land suitable for industrial use",
+      "imageUrl": "https://images.unsplash.com/photo-1759655160586-f1d81b0b8a6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhcmlkJTIwbGFuZHxlbnwwfHx8fDE3Njk3NzMxOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "arid land"
+    },
+    {
+      "id": "land-4",
+      "description": "Suburban plot ready for housing development",
+      "imageUrl": "https://images.unsplash.com/photo-1619445717703-c5891651344f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdWJ1cmJhbiUyMHBsb3R8ZW58MHx8fHwxNzY5NzczMTkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "suburban plot"
+    },
+    {
+      "id": "land-5",
+      "description": "Mountainous terrain with green patches",
+      "imageUrl": "https://images.unsplash.com/photo-1616386573884-22531fd226e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb3VudGFpbiUyMHRlcnJhaW58ZW58MHx8fHwxNzY5NjgzNTI4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mountain terrain"
+    },
+    {
+      "id": "land-6",
+      "description": "Coastal land with sea view",
+      "imageUrl": "https://images.unsplash.com/photo-1516441983740-65fe2f63f809?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb2FzdGFsJTIwbGFuZHxlbnwwfHx8fDE3Njk3NzMxOTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coastal land"
+    },
+    {
+      "id": "map-placeholder",
+      "description": "A placeholder image for the interactive map",
+      "imageUrl": "https://images.unsplash.com/photo-1720378535430-518cc33937d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYXAlMjBhZXJpYWx8ZW58MHx8fHwxNzY5NzYzNDI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "map aerial"
+    },
+    {
+      "id": "user-avatar-1",
+      "description": "Avatar for user 1",
+      "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njk3NDY1MTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-2",
+      "description": "Avatar for user 2",
+      "imageUrl": "https://images.unsplash.com/photo-1675355291178-2d129f22c740?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwZmFjZXxlbnwwfHx8fDE3Njk2NTAxNzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person face"
+    },
+    {
+      "id": "document-preview",
+      "description": "A placeholder for a document preview",
+      "imageUrl": "https://images.unsplash.com/photo-1715522594847-67c90b5b8667?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkb2N1bWVudCUyMHBhcGVyfGVufDB8fHx8MTc2OTcxNTExN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "document paper"
+    }
+  ]
 }
