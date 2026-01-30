@@ -39,7 +39,7 @@ const recommendLandsPrompt = ai.definePrompt({
   name: 'recommendLandsPrompt',
   input: {schema: LandRecommendationInputSchema},
   output: {schema: LandRecommendationOutputSchema},
-  prompt: `Based on the user's budget of {{budget}}, preferred location of {{location}}, and intended use for {{purpose}}, recommend the top 3 best land listings.\n\nReturn the recommendations in the following JSON format:\n\n```json
+  prompt: `Based on the user's budget of {{budget}}, preferred location of {{location}}, and intended use for {{purpose}}, recommend the top 3 best land listings.\n\nReturn the recommendations in the following JSON format:\n\n\`\`\`
 {
   "recommendations": [
     {
@@ -59,7 +59,7 @@ const recommendLandsPrompt = ai.definePrompt({
     }
   ]
 }
-```\n
+\`\`\`\n
 Ensure that the land IDs are valid and that the match scores and explanations are relevant to the user's criteria.  Do not include any additional text.  The JSON MUST validate against the LandRecommendationOutputSchema.  Double quote all strings in the JSON.  Return only valid JSON.\n`,
 });
 
