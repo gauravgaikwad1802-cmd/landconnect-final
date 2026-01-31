@@ -1031,7 +1031,7 @@ export const landListings: LandListing[] = [
     lng: 73.71,
     verificationStatus: 'Approved',
   },
-  {
+    {
     id: 'LND051',
     title: 'Scenic Hilltop Plot in Lonavala',
     state: 'Maharashtra',

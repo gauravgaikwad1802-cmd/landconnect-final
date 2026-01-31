@@ -18,6 +18,7 @@ export function MainNav() {
   const navItems = [
     { href: '/dashboard', label: 'Dashboard' },
     { href: '/marketplace', label: 'Marketplace' },
+    { href: '/verified-lands', label: 'Verified Lands' },
     { href: '/ai-center', label: 'AI Center' },
     { href: '/investment-analyzer', label: 'Investment Analyzer' },
     { href: '/compare', label: 'Compare' },
