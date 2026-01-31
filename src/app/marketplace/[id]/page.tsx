@@ -51,6 +51,10 @@ export default function LandDetailPage() {
     notFound();
   }
 
+  const handleDownloadPdf = () => {
+    window.open(`/api/lands/${listing.id}/report/pdf`, '_blank');
+  };
+
   return (
     <>
     <div className="container mx-auto max-w-7xl">
@@ -164,7 +168,7 @@ export default function LandDetailPage() {
                     <GitCompare className="mr-2 h-4 w-4" /> Compare Land
                 </Link>
               </Button>
-               <Button variant="outline" className="w-full justify-start">
+               <Button variant="outline" className="w-full justify-start" onClick={handleDownloadPdf}>
                 <Download className="mr-2 h-4 w-4" /> Download PDF Report
               </Button>
                <Button variant="outline" className="w-full justify-start">
