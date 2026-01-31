@@ -1,6 +1,6 @@
-'use client'; // This needs to be a client component now
+'use client'; 
 
-import { useState } from 'react'; // import useState
+import { useState } from 'react'; 
 import {
   Card,
   CardContent,
@@ -20,8 +20,8 @@ import { Button } from '@/components/ui/button';
 import { landListings as initialLandListings } from '@/lib/data';
 import { CheckCircle, FileText, XCircle } from 'lucide-react';
 import Link from 'next/link';
-import { ReviewDocumentModal } from './_components/review-document-modal'; // Import modal
-import { LandListing } from '@/lib/types'; // Import type
+import { ReviewDocumentModal } from './_components/review-document-modal'; 
+import { LandListing } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 
@@ -49,7 +49,8 @@ export default function AdminPortalPage() {
     setListings(prev => prev.map(l => l.id === listingId ? {...l, verificationStatus: 'Approved', verified: true } : l));
      toast({
         title: 'Listing Approved',
-        description: `Listing ${listingId} has been marked as verified.`
+        description: `Listing ${listingId} has been marked as verified.`,
+        className: 'bg-green-100 text-green-800 border-green-200'
     });
   };
 

@@ -37,6 +37,7 @@ import {
   DocumentVerificationOutput,
 } from '@/ai/flows/ai-document-verifier';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Label } from '@/components/ui/label';
 
 const formSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters'),
