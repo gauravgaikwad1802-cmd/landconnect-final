@@ -1,6 +1,7 @@
+'use client';
 import { landListings } from '@/lib/data';
-import { notFound } from 'next/navigation';
-import Image from 'next/image';
+import { notFound, useParams } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import {
   Card,
   CardContent,
@@ -12,59 +13,32 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
 import { Separator } from '@/components/ui/separator';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-} from 'recharts';
+
 import {
   Bookmark,
   MessageCircle,
   Download,
   GitCompare,
   Eye,
+  Globe,
 } from 'lucide-react';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 
-type Props = {
-  params: { id: string };
-};
+const MapDisplay = dynamic(() => import('@/components/map-display'), {
+  ssr: false,
+  loading: () => <div className="h-64 bg-muted animate-pulse" />,
+});
 
-export default function LandDetailPage({ params }: Props) {
-  const listing = landListings.find((l) => l.id === params.id);
+
+export default function LandDetailPage() {
+  const params = useParams();
+  const { id } = params;
+
+  const listing = landListings.find((l) => l.id === id);
 
   if (!listing) {
     notFound();
   }
-
-  const documentImage = PlaceHolderImages.find(
-    (p) => p.id === 'document-preview'
-  );
-
-  const soilCompositionData = [
-    { name: 'Nitrogen', value: listing.soil.nitrogen },
-    { name: 'Phosphorus', value: listing.soil.nutrients.phosphorus },
-    { name: 'Potassium', value: listing.soil.nutrients.potassium },
-  ];
-
-  const sustainabilityData = [
-    { name: 'Climate Impact', value: listing.sustainability.climateImpactRating },
-    { name: 'Remaining', value: 5 - listing.sustainability.climateImpactRating },
-  ];
-
-  const COLORS = ['hsl(var(--primary))', 'hsl(var(--muted))'];
-  const SUSTAINABILITY_COLORS = {
-    Green: 'bg-green-100 text-green-800 border-green-300',
-    Moderate: 'bg-yellow-100 text-yellow-800 border-yellow-300',
-    'High Risk': 'bg-red-100 text-red-800 border-red-300',
-  };
 
   return (
     <div className="container mx-auto max-w-7xl">
@@ -76,7 +50,7 @@ export default function LandDetailPage({ params }: Props) {
               <div className="flex justify-between items-start">
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    {listing.isVerified ? (
+                    {listing.verified ? (
                       <Badge variant="default" className="bg-green-600 hover:bg-green-700 text-primary-foreground">
                         <Icons.verified className="mr-1 h-3 w-3" />
                         Government Verified
@@ -96,7 +70,7 @@ export default function LandDetailPage({ params }: Props) {
                     {listing.title}
                   </CardTitle>
                   <CardDescription className="flex items-center gap-2 text-md mt-1">
-                    <Icons.location className="h-4 w-4" /> {listing.location}
+                    <Icons.location className="h-4 w-4" /> {`${listing.village}, ${listing.district}, ${listing.state}`}
                   </CardDescription>
                 </div>
                 <div className="text-right">
@@ -104,128 +78,46 @@ export default function LandDetailPage({ params }: Props) {
                     ₹{listing.price.toLocaleString('en-IN')}
                   </p>
                   <p className="text-muted-foreground">
-                    ({listing.sizeAcres} acres)
+                    ({listing.area} acres)
                   </p>
                 </div>
               </div>
             </CardHeader>
             <CardContent>
-              <div className="relative h-96 w-full rounded-lg overflow-hidden">
-                <Image
-                  src={listing.images[0].url}
-                  alt={listing.title}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={listing.images[0].hint}
-                />
+              <div className="relative h-96 w-full rounded-lg overflow-hidden bg-muted flex items-center justify-center">
+                 <Icons.logo className="h-24 w-24 text-muted-foreground/50"/>
               </div>
-              <p className="mt-6 text-foreground/80">{listing.description}</p>
+              <p className="mt-6 text-foreground/80">{`A premier plot of ${listing.area} acres in ${listing.village}, perfect for ${listing.purpose}. This land offers significant potential with a soil fertility score of ${listing.soilFertility} and ${listing.waterAvailability.toLowerCase()} water availability.`}</p>
             </CardContent>
           </Card>
 
-          {/* Scientific Profiling Section */}
+          {/* Data & Map Section */}
           <Card>
             <CardHeader>
-              <CardTitle>Scientific Profiling</CardTitle>
+              <CardTitle>Land Data & Location</CardTitle>
               <CardDescription>
-                In-depth analysis of soil, water, and sustainability.
+                Key metrics and geographical location of the property.
               </CardDescription>
             </CardHeader>
             <CardContent className="grid md:grid-cols-2 gap-8">
-              {/* Soil Profile */}
               <div className="space-y-4">
-                <h3 className="font-semibold flex items-center gap-2">
-                  <Icons.soil className="text-primary h-5 w-5" /> Soil Profile
-                </h3>
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <Card className="p-3">
-                    <div className="text-muted-foreground">Fertility Score</div>
-                    <div className="text-xl font-bold">
-                      {listing.soil.fertilityScore}/100
-                    </div>
-                  </Card>
-                  <Card className="p-3">
-                    <div className="text-muted-foreground">pH Level</div>
-                    <div className="text-xl font-bold">{listing.soil.ph}</div>
-                  </Card>
-                </div>
-                <div>
-                  <h4 className="font-medium mb-2 text-sm">
-                    Nutrient Breakdown (kg/ha)
-                  </h4>
-                  <ResponsiveContainer width="100%" height={200}>
-                    <BarChart data={soilCompositionData} layout="vertical">
-                      <XAxis type="number" hide />
-                      <YAxis type="category" dataKey="name" width={80} tick={{fontSize: 12}} />
-                      <Tooltip
-                        cursor={{ fill: 'hsl(var(--muted))' }}
-                        contentStyle={{
-                          backgroundColor: 'hsl(var(--background))',
-                          borderColor: 'hsl(var(--border))',
-                        }}
-                      />
-                      <Bar dataKey="value" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              {/* Water & Sustainability */}
-              <div className="space-y-4">
-                <h3 className="font-semibold flex items-center gap-2">
-                  <Icons.water className="text-primary h-5 w-5" /> Water & Environment
-                </h3>
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <Card className="p-3">
-                    <div className="text-muted-foreground">Water Availability</div>
-                    <div className="text-xl font-bold">
-                      {listing.water.availabilityIndex}%
-                    </div>
-                  </Card>
-                  <Card className="p-3">
-                    <div className="text-muted-foreground">Pollution</div>
-                    <div className="text-xl font-bold">
-                      {listing.water.pollutionIndicator}
-                    </div>
-                  </Card>
-                </div>
+                <h3 className="font-semibold">Key Metrics</h3>
+                <ul className="space-y-2 text-sm">
+                    <li className="flex justify-between"><span>Soil Fertility:</span> <span className="font-bold">{listing.soilFertility}/100</span></li>
+                    <li className="flex justify-between"><span>Soil pH:</span> <span className="font-bold">{listing.soilPH}</span></li>
+                    <li className="flex justify-between"><span>Sustainability Score:</span> <span className="font-bold">{listing.sustainabilityScore}/100</span></li>
+                    <li className="flex justify-between"><span>Water Availability:</span> <Badge variant={listing.waterAvailability === 'High' ? 'default' : listing.waterAvailability === 'Moderate' ? 'secondary' : 'destructive'}>{listing.waterAvailability}</Badge></li>
+                </ul>
                 <Separator />
-                <h3 className="font-semibold flex items-center gap-2 pt-2">
-                  <Icons.sustainability className="text-primary h-5 w-5" />{' '}
-                  Sustainability
-                </h3>
-                <div className="grid grid-cols-2 gap-4">
-                  <Card className="p-3 flex flex-col items-center justify-center">
-                    <div className="text-muted-foreground mb-2">Climate Impact</div>
-                    <ResponsiveContainer width={100} height={100}>
-                      <PieChart>
-                        <Pie
-                          data={sustainabilityData}
-                          cx="50%"
-                          cy="50%"
-                          innerRadius={30}
-                          outerRadius={40}
-                          dataKey="value"
-                          stroke="none"
-                        >
-                          {sustainabilityData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                          ))}
-                        </Pie>
-                         <text x="50%" y="50%" textAnchor="middle" dominantBaseline="middle" className="text-lg font-bold fill-foreground">
-                            {listing.sustainability.climateImpactRating}/5
-                        </text>
-                      </PieChart>
-                    </ResponsiveContainer>
-                  </Card>
-                  <div className="space-y-2 text-sm">
-                     <Badge className={`w-full justify-center py-1 text-sm ${SUSTAINABILITY_COLORS[listing.sustainability.index]}`}>
-                        {listing.sustainability.index}
-                    </Badge>
-                     <div className="flex items-center gap-2"><Icons.floodRisk className="h-4 w-4 text-muted-foreground"/> Flood Risk: <strong>{listing.sustainability.floodRisk}</strong></div>
-                     <div className="flex items-center gap-2"><Icons.droughtRisk className="h-4 w-4 text-muted-foreground"/> Drought Risk: <strong>{listing.sustainability.droughtRisk}</strong></div>
-                  </div>
-                </div>
+                 <Button className="w-full" asChild>
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${listing.lat},${listing.lng}`} target="_blank" rel="noopener noreferrer">
+                        <Globe className="mr-2 h-4 w-4"/>
+                        Open in Google Maps
+                    </a>
+                </Button>
+              </div>
+              <div className="h-64 md:h-auto w-full rounded-lg overflow-hidden">
+                <MapDisplay listings={[listing]} center={[listing.lat, listing.lng]} zoom={14} />
               </div>
             </CardContent>
           </Card>
@@ -234,23 +126,13 @@ export default function LandDetailPage({ params }: Props) {
         {/* Action Sidebar */}
         <div className="space-y-6 lg:sticky top-24 h-min">
           <Card>
-            <CardHeader className="flex flex-row items-center gap-4">
-              <Image
-                src={listing.owner.avatarUrl}
-                alt={listing.owner.name}
-                width={56}
-                height={56}
-                className="rounded-full"
-              />
-              <div>
-                <CardTitle>{listing.owner.name}</CardTitle>
-                <CardDescription>Verified Owner</CardDescription>
-              </div>
-            </CardHeader>
+            <CardHeader>
+                <CardTitle>Contact Owner</CardTitle>
+             </CardHeader>
             <CardContent className="space-y-2">
               <Button className="w-full" asChild>
                 <Link href="/chat">
-                    <MessageCircle className="mr-2 h-4 w-4" /> Contact Owner
+                    <MessageCircle className="mr-2 h-4 w-4" /> Start Chat
                 </Link>
               </Button>
               <Button variant="outline" className="w-full">
@@ -275,13 +157,6 @@ export default function LandDetailPage({ params }: Props) {
                <Button variant="outline" className="w-full justify-start">
                 <Eye className="mr-2 h-4 w-4" /> View Virtual Tour
               </Button>
-               {documentImage && (
-                <Link href={documentImage.imageUrl} target="_blank">
-                    <Button variant="secondary" className="w-full justify-start">
-                        <Icons.verified className="mr-2 h-4 w-4" /> Preview Documents
-                    </Button>
-                </Link>
-                )}
             </CardContent>
           </Card>
            <Card className="bg-primary/5 border-primary/20">

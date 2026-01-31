@@ -4,46 +4,24 @@ export type User = {
   avatarUrl: string;
 };
 
-export type SoilData = {
-  fertilityScore: number;
-  ph: number;
-  nitrogen: number;
-  nutrients: {
-    phosphorus: number;
-    potassium: number;
-  };
-};
-
-export type WaterData = {
-  availabilityIndex: number;
-  irrigationAccess: boolean;
-  groundwaterLevel: number; // in meters
-  pollutionIndicator: 'Low' | 'Moderate' | 'High';
-};
-
-export type SustainabilityData = {
-  index: 'Green' | 'Moderate' | 'High Risk';
-  climateImpactRating: number; // 1-5
-  floodRisk: 'Low' | 'Moderate' | 'High';
-  droughtRisk: 'Low' | 'Moderate' | 'High';
-};
-
 export type LandListing = {
   id: string;
   title: string;
-  location: string;
-  coordinates: { lat: number; lng: number };
+  state: string;
+  district: string;
+  village: string;
   price: number;
-  sizeAcres: number;
-  isVerified: boolean;
-  owner: User;
-  images: { id: string; url: string; hint: string }[];
-  description: string;
-  purpose: 'Agriculture' | 'Housing' | 'Industry' | 'Mixed-Use';
-  soil: SoilData;
-  water: WaterData;
-  sustainability: SustainabilityData;
+  area: number; // in acres
+  soilPH: number;
+  soilFertility: number; // score 0-100
+  waterAvailability: 'High' | 'Moderate' | 'Low';
+  sustainabilityScore: number; // score 0-100
+  verified: boolean;
   verificationStatus: 'Pending' | 'Approved' | 'Rejected';
+  purpose: 'Agriculture' | 'Housing' | 'Industry' | 'Commercial' | 'Mixed-Use';
+  owner: User;
+  lat: number;
+  lng: number;
 };
 
 export type NavItem = {

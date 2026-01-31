@@ -1,33 +1,25 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { landListings } from '@/lib/data';
 import { Icons } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
+import { MainNav } from '@/components/main-nav';
+import { UserNav } from '@/components/user-nav';
 
-// Simple header for landing page
 const LandingHeader = () => (
   <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-sm">
-    <div className="container flex h-16 items-center space-x-4 sm:justify-between sm:space-x-0">
-      <Link href="/" className="flex items-center gap-2 text-lg font-semibold">
-        <Icons.logo className="h-6 w-6 text-primary" />
-        <span className="font-bold text-primary">LandConnect</span>
-      </Link>
+    <div className="container flex h-16 items-center">
+      <MainNav />
       <div className="flex flex-1 items-center justify-end space-x-4">
-        <nav className="flex items-center space-x-2">
-          <Button variant="ghost" asChild>
-            <Link href="/login">Login</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/signup">Sign Up</Link>
-          </Button>
-        </nav>
+        <UserNav />
       </div>
     </div>
   </header>
 );
+
 
 export default function HomePage() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'land-1');
@@ -57,11 +49,14 @@ export default function HomePage() {
             <p className="mt-4 max-w-2xl text-lg text-primary-foreground/80">
               The trusted marketplace for agricultural, residential, and industrial land. Backed by scientific data and AI-powered insights.
             </p>
-            <div className="mt-8 flex gap-4">
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Button size="lg" asChild>
-                <Link href="/marketplace">Explore Lands</Link>
+                <Link href="/marketplace">Explore Listings</Link>
               </Button>
               <Button size="lg" variant="secondary" asChild>
+                <Link href="/marketplace">View on Map</Link>
+              </Button>
+               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black" asChild>
                 <Link href="/dashboard/owner">List Your Property</Link>
               </Button>
             </div>
@@ -110,21 +105,9 @@ export default function HomePage() {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {featuredListings.map((listing) => (
                 <Card key={listing.id} className="overflow-hidden shadow-lg transition-transform duration-300 ease-in-out hover:-translate-y-2">
-                  <CardHeader className="p-0">
-                     <Link href={`/marketplace/${listing.id}`}>
-                        <Image
-                          src={listing.images[0].url}
-                          alt={listing.title}
-                          width={400}
-                          height={250}
-                          className="object-cover aspect-[16/10]"
-                          data-ai-hint={listing.images[0].hint}
-                        />
-                    </Link>
-                  </CardHeader>
                   <CardContent className="p-4">
                      <div className="flex items-center gap-2 mb-2">
-                        {listing.isVerified ? (
+                        {listing.verified ? (
                         <Badge variant="default" className="bg-green-600 hover:bg-green-700">
                             <Icons.verified className="mr-1 h-3 w-3" />
                             Verified
@@ -137,8 +120,8 @@ export default function HomePage() {
                         )}
                         <Badge variant="outline">{listing.purpose}</Badge>
                     </div>
-                    <h3 className="font-semibold text-lg">{listing.title}</h3>
-                    <p className="text-sm text-muted-foreground">{listing.location}</p>
+                    <h3 className="font-semibold text-lg hover:text-primary transition-colors"><Link href={`/marketplace/${listing.id}`}>{listing.title}</Link></h3>
+                    <p className="text-sm text-muted-foreground">{`${listing.village}, ${listing.district}, ${listing.state}`}</p>
                     <p className="font-semibold text-xl mt-2">
                       ₹{listing.price.toLocaleString('en-IN')}
                     </p>

@@ -14,9 +14,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { landListings } from '@/lib/data';
-import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
-import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Check, X } from 'lucide-react';
@@ -28,30 +26,15 @@ export default function ComparePage() {
     landListings.find(l => l.id === 'LND004'),
   ].filter(Boolean); // Filter out any undefined if IDs don't match
 
-  const getStatusVariant = (status: 'Green' | 'Moderate' | 'High Risk') => {
-    switch (status) {
-      case 'Green':
-        return 'bg-green-100 text-green-800 border-green-300';
-      case 'Moderate':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-300';
-      case 'High Risk':
-        return 'bg-red-100 text-red-800 border-red-300';
-    }
-  };
-
   const features = [
     { label: 'Price', key: 'price', format: (v: number) => `₹${v.toLocaleString('en-IN')}` },
-    { label: 'Size (Acres)', key: 'sizeAcres' },
+    { label: 'Size (Acres)', key: 'area' },
     { label: 'Purpose', key: 'purpose' },
-    { label: 'Verified Listing', key: 'isVerified', format: (v: boolean) => v ? <Check className="text-green-600" /> : <X className="text-red-600" /> },
-    { label: 'Soil Fertility', key: 'soil.fertilityScore', group: 'Soil Profile' },
-    { label: 'Soil pH', key: 'soil.ph' },
-    { label: 'Water Availability', key: 'water.availabilityIndex', format: (v: number) => `${v}%`, group: 'Water & Environment' },
-    { label: 'Pollution Indicator', key: 'water.pollutionIndicator' },
-    { label: 'Sustainability Index', key: 'sustainability.index', group: 'Sustainability', format: (v: 'Green' | 'Moderate' | 'High Risk') => <Badge className={getStatusVariant(v)}>{v}</Badge> },
-    { label: 'Climate Impact (1-5)', key: 'sustainability.climateImpactRating' },
-    { label: 'Flood Risk', key: 'sustainability.floodRisk' },
-    { label: 'Drought Risk', key: 'sustainability.droughtRisk' },
+    { label: 'Verified Listing', key: 'verified', format: (v: boolean) => v ? <Check className="text-green-600" /> : <X className="text-red-600" /> },
+    { label: 'Soil Fertility', key: 'soilFertility', group: 'Soil Profile' },
+    { label: 'Soil pH', key: 'soilPH' },
+    { label: 'Water Availability', key: 'waterAvailability', group: 'Water & Environment' },
+    { label: 'Sustainability Score', key: 'sustainabilityScore', group: 'Sustainability' },
   ];
 
   const getNestedValue = (obj: any, path: string) => path.split('.').reduce((o, k) => (o || {})[k], obj);
@@ -75,9 +58,9 @@ export default function ComparePage() {
                     listing && (
                         <TableHead key={listing.id} className="w-[300px]">
                             <div className="flex flex-col items-center text-center">
-                                <Image src={listing.images[0].url} alt={listing.title} width={200} height={125} className="rounded-lg object-cover mb-2" data-ai-hint={listing.images[0].hint}/>
+                                <div className="w-[200px] h-[125px] bg-muted rounded-lg mb-2 flex items-center justify-center"><Icons.logo className="h-12 w-12 text-muted-foreground"/></div>
                                 <p className="font-bold text-foreground">{listing.title}</p>
-                                <p className="text-xs text-muted-foreground">{listing.location}</p>
+                                <p className="text-xs text-muted-foreground">{`${listing.village}, ${listing.district}`}</p>
                             </div>
                         </TableHead>
                     )
