@@ -14,10 +14,10 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { landListings } from '@/lib/data';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Check, X } from 'lucide-react';
+import { Icons } from '@/components/icons';
 
 export default function ComparePage() {
   const listingsToCompare = [
@@ -69,9 +69,9 @@ export default function ComparePage() {
               </TableHeader>
               <TableBody>
                 {features.map((feature, index) => {
-                  let isNewGroup = feature.group && (index === 0 || features[index - 1].group !== feature.group);
+                  const isNewGroup = feature.group && (index === 0 || features[index - 1].group !== feature.group);
                   return (
-                    <>
+                    <React.Fragment key={feature.key}>
                       {isNewGroup && (
                         <TableRow>
                           <TableCell colSpan={listingsToCompare.length + 1} className="font-bold text-primary bg-muted/50 sticky left-0 z-10">
@@ -79,7 +79,7 @@ export default function ComparePage() {
                           </TableCell>
                         </TableRow>
                       )}
-                      <TableRow key={feature.key}>
+                      <TableRow>
                         <TableCell className="font-medium sticky left-0 bg-background z-10">{feature.label}</TableCell>
                         {listingsToCompare.map(listing => {
                           if (!listing) return <TableCell key={Math.random()}></TableCell>;
@@ -91,7 +91,7 @@ export default function ComparePage() {
                           );
                         })}
                       </TableRow>
-                    </>
+                    </React.Fragment>
                   )
                 })}
                  <TableRow>

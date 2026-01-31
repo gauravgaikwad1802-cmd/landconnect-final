@@ -82,7 +82,7 @@ export default function OwnerDashboardPage() {
                     ₹{listing.price.toLocaleString('en-IN')}
                   </TableCell>
                   <TableCell className="hidden md:table-cell">
-                    {listing.sizeAcres} acres
+                    {listing.area} acres
                   </TableCell>
                   <TableCell>
                     <DropdownMenu>

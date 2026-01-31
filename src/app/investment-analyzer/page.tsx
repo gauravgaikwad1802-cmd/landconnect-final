@@ -31,7 +31,7 @@ import { Progress } from '@/components/ui/progress';
 
 const formSchema = z.object({
   location: z.string().min(2, 'Location is required'),
-  sizeAcres: z.coerce.number().min(0.1, 'Size must be at least 0.1 acres'),
+  area: z.coerce.number().min(0.1, 'Size must be at least 0.1 acres'),
   currentPrice: z.coerce.number().min(10000, 'Price must be at least ₹10,000'),
   soilFertilityScore: z.coerce.number().min(0).max(100, 'Score must be 0-100'),
   waterAvailabilityIndex: z.coerce.number().min(0).max(100, 'Index must be 0-100'),
@@ -48,7 +48,7 @@ export default function InvestmentAnalyzerPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       location: 'Punjab',
-      sizeAcres: 10,
+      area: 10,
       currentPrice: 7500000,
       soilFertilityScore: 88,
       waterAvailabilityIndex: 92,
@@ -99,7 +99,7 @@ export default function InvestmentAnalyzerPage() {
               />
               <FormField
                 control={form.control}
-                name="sizeAcres"
+                name="area"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Size (Acres)</FormLabel>
