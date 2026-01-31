@@ -10,14 +10,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { currentUser } from '@/lib/data';
 import { Languages, Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import Link from 'next/link';
-import { landListings } from '@/lib/data';
 
 export function UserNav() {
-  const user = landListings[0].owner;
+  const user = currentUser;
   const { setTheme } = useTheme();
 
   return (
@@ -70,13 +69,15 @@ export function UserNav() {
             <div className="flex flex-col space-y-1">
               <p className="text-sm font-medium leading-none">{user.name}</p>
               <p className="text-xs leading-none text-muted-foreground">
-                {user.id}@landconnect.dev
+                {user.email}
               </p>
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuItem>Profile</DropdownMenuItem>
+             <DropdownMenuItem asChild>
+              <Link href="/dashboard/buyer">My Activity</Link>
+            </DropdownMenuItem>
             <DropdownMenuItem>Favorites</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
           </DropdownMenuGroup>

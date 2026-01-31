@@ -1,26 +1,45 @@
-import type { LandListing, User } from './types';
+import type { LandListing, User, Offer, SiteVisit, DocumentRequest, LandDocument } from './types';
 
 const owners: User[] = [
   {
     id: 'user-1',
     name: 'Ravi Kumar',
     avatarUrl: 'https://picsum.photos/seed/u1/100/100',
+    email: 'ravi.kumar@landconnect.dev'
   },
   {
     id: 'user-2',
     name: 'Priya Sharma',
     avatarUrl: 'https://picsum.photos/seed/u2/100/100',
+    email: 'priya.sharma@landconnect.dev'
   },
   {
     id: 'user-3',
     name: 'Amit Singh',
     avatarUrl: 'https://picsum.photos/seed/u3/100/100',
+    email: 'amit.singh@landconnect.dev'
   },
   {
     id: 'user-4',
     name: 'Sunita Devi',
     avatarUrl: 'https://picsum.photos/seed/u4/100/100',
+    email: 'sunita.devi@landconnect.dev'
   },
+];
+
+export const currentUser: User = {
+    id: 'user-buyer-1',
+    name: 'Ananya Desai',
+    email: 'ananya.desai@example.com',
+    avatarUrl: 'https://picsum.photos/seed/u5/100/100',
+};
+
+
+export const landDocuments: LandDocument[] = [
+    { id: 'doc1', landId: 'LND001', name: 'Title_Deed_LND001.pdf', url: '#', type: 'Title Deed' },
+    { id: 'doc2', landId: 'LND001', name: 'Govt_Record_LND001.pdf', url: '#', type: 'Govt Record' },
+    { id: 'doc3', landId: 'LND001', name: 'Soil_Report_LND001.pdf', url: '#', type: 'Soil Report' },
+    { id: 'doc4', landId: 'LND002', name: 'Title_Deed_LND002.pdf', url: '#', type: 'Title Deed' },
 ];
 
 export const landListings: LandListing[] = [
@@ -43,6 +62,7 @@ export const landListings: LandListing[] = [
     owner: owners[0],
     lat: 20.19,
     lng: 73.83,
+    documents: landDocuments.filter(d => d.landId === 'LND001'),
   },
   {
     id: 'LND002',
@@ -62,6 +82,7 @@ export const landListings: LandListing[] = [
     owner: owners[1],
     lat: 18.59,
     lng: 73.73,
+    documents: landDocuments.filter(d => d.landId === 'LND002'),
   },
   {
     id: 'LND003',
@@ -984,4 +1005,103 @@ export const landListings: LandListing[] = [
     lat: 18.64,
     lng: 72.87,
   },
+];
+
+
+export const offers: Offer[] = [
+    {
+        id: 'offer-1',
+        landId: 'LND001',
+        buyerId: currentUser.id,
+        ownerId: 'user-1',
+        amount: 4200000,
+        message: 'I am very interested in this property. Please consider my offer.',
+        status: 'Pending',
+        createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    },
+    {
+        id: 'offer-2',
+        landId: 'LND005',
+        buyerId: currentUser.id,
+        ownerId: 'user-1',
+        amount: 17500000,
+        status: 'Accepted',
+        createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    },
+     {
+        id: 'offer-3',
+        landId: 'LND002',
+        buyerId: 'user-4',
+        ownerId: 'user-1',
+        amount: 31000000,
+        status: 'Countered',
+        counterOfferAmount: 31500000,
+        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    },
+    {
+        id: 'offer-4',
+        landId: 'LND026',
+        buyerId: currentUser.id,
+        ownerId: 'user-1',
+        amount: 34000000,
+        status: 'Rejected',
+        createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    },
+];
+
+export const siteVisits: SiteVisit[] = [
+    {
+        id: 'visit-1',
+        landId: 'LND001',
+        buyerId: currentUser.id,
+        ownerId: 'user-1',
+        visitDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+        status: 'Approved',
+        createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    },
+    {
+        id: 'visit-2',
+        landId: 'LND009',
+        buyerId: currentUser.id,
+        ownerId: 'user-1',
+        visitDate: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString(),
+        status: 'Pending',
+        createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    },
+    {
+        id: 'visit-3',
+        landId: 'LND030',
+        buyerId: 'user-4',
+        ownerId: 'user-1',
+        visitDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+        status: 'Declined',
+        createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    }
+];
+
+export const documentRequests: DocumentRequest[] = [
+    {
+        id: 'docreq-1',
+        landId: 'LND001',
+        buyerId: currentUser.id,
+        ownerId: 'user-1',
+        status: 'Approved',
+        createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    },
+     {
+        id: 'docreq-2',
+        landId: 'LND002',
+        buyerId: currentUser.id,
+        ownerId: 'user-1',
+        status: 'Pending',
+        createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    },
+     {
+        id: 'docreq-3',
+        landId: 'LND004',
+        buyerId: 'user-2',
+        ownerId: 'user-3',
+        status: 'Declined',
+        createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    }
 ];

@@ -2,7 +2,16 @@ export type User = {
   id: string;
   name: string;
   avatarUrl: string;
+  email: string;
 };
+
+export type LandDocument = {
+  id: string;
+  landId: string;
+  name: string;
+  url: string; 
+  type: 'Title Deed' | 'Govt Record' | 'Soil Report';
+}
 
 export type LandListing = {
   id: string;
@@ -22,7 +31,39 @@ export type LandListing = {
   owner: User;
   lat: number;
   lng: number;
+  documents?: LandDocument[];
 };
+
+export type Offer = {
+    id: string;
+    landId: string;
+    buyerId: string;
+    ownerId: string;
+    amount: number;
+    message?: string;
+    status: 'Pending' | 'Accepted' | 'Rejected' | 'Countered';
+    createdAt: string; // ISO date string
+    counterOfferAmount?: number;
+};
+  
+export type SiteVisit = {
+    id: string;
+    landId: string;
+    buyerId: string;
+    ownerId: string;
+    visitDate: string; // ISO date string
+    status: 'Pending' | 'Approved' | 'Declined';
+    createdAt: string;
+};
+
+export type DocumentRequest = {
+    id: string;
+    landId: string;
+    buyerId: string;
+    ownerId: string;
+    status: 'Pending' | 'Approved' | 'Declined';
+    createdAt: string;
+}
 
 export type NavItem = {
   title: string;

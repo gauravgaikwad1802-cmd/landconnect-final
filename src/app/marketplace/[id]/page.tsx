@@ -1,4 +1,5 @@
 'use client';
+import { useState } from 'react';
 import { landListings } from '@/lib/data';
 import { notFound, useParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
@@ -13,16 +14,22 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
 import { Separator } from '@/components/ui/separator';
-
 import {
   Bookmark,
-  MessageCircle,
   Download,
   GitCompare,
   Eye,
   Globe,
+  Handshake,
+  CalendarCheck,
+  FileText,
 } from 'lucide-react';
 import Link from 'next/link';
+
+import { MakeOfferModal } from './_components/make-offer-modal';
+import { RequestVisitModal } from './_components/request-visit-modal';
+import { RequestDocsModal } from './_components/request-docs-modal';
+
 
 const MapDisplay = dynamic(() => import('@/components/map-display'), {
   ssr: false,
@@ -33,6 +40,10 @@ const MapDisplay = dynamic(() => import('@/components/map-display'), {
 export default function LandDetailPage() {
   const params = useParams();
   const { id } = params;
+  
+  const [isOfferModalOpen, setOfferModalOpen] = useState(false);
+  const [isVisitModalOpen, setVisitModalOpen] = useState(false);
+  const [isDocsModalOpen, setDocsModalOpen] = useState(false);
 
   const listing = landListings.find((l) => l.id === id);
 
@@ -41,6 +52,7 @@ export default function LandDetailPage() {
   }
 
   return (
+    <>
     <div className="container mx-auto max-w-7xl">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
@@ -127,17 +139,18 @@ export default function LandDetailPage() {
         <div className="space-y-6 lg:sticky top-24 h-min">
           <Card>
             <CardHeader>
-                <CardTitle>Contact Owner</CardTitle>
-             </CardHeader>
+                <CardTitle>Owner Interaction</CardTitle>
+            </CardHeader>
             <CardContent className="space-y-2">
-              <Button className="w-full" asChild>
-                <Link href="/chat">
-                    <MessageCircle className="mr-2 h-4 w-4" /> Start Chat
-                </Link>
-              </Button>
-              <Button variant="outline" className="w-full">
-                Make an Offer
-              </Button>
+                <Button className="w-full" onClick={() => setOfferModalOpen(true)}>
+                    <Handshake className="mr-2 h-4 w-4" /> Make an Offer
+                </Button>
+                <Button variant="outline" className="w-full" onClick={() => setVisitModalOpen(true)}>
+                    <CalendarCheck className="mr-2 h-4 w-4" /> Request Site Visit
+                </Button>
+                 <Button variant="outline" className="w-full" onClick={() => setDocsModalOpen(true)}>
+                    <FileText className="mr-2 h-4 w-4" /> Request Documents
+                </Button>
             </CardContent>
           </Card>
 
@@ -176,5 +189,9 @@ export default function LandDetailPage() {
         </div>
       </div>
     </div>
+    <MakeOfferModal isOpen={isOfferModalOpen} onOpenChange={setOfferModalOpen} listing={listing} />
+    <RequestVisitModal isOpen={isVisitModalOpen} onOpenChange={setVisitModalOpen} listing={listing} />
+    <RequestDocsModal isOpen={isDocsModalOpen} onOpenChange={setDocsModalOpen} listing={listing} />
+    </>
   );
 }
