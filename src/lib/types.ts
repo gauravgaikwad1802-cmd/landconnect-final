@@ -1,3 +1,5 @@
+import { DocumentVerificationOutput } from '@/ai/flows/ai-document-verifier';
+
 export type User = {
   id: string;
   name: string;
@@ -32,6 +34,7 @@ export type LandListing = {
   lat: number;
   lng: number;
   documents?: LandDocument[];
+  documentAnalysis?: DocumentVerificationOutput;
 };
 
 export type Offer = {
