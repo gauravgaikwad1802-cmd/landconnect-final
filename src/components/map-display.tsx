@@ -15,14 +15,6 @@ type MapDisplayProps = {
   zoom?: number;
 };
 
-// Explicitly set default icon paths to fix build issues with Next.js
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: '/leaflet/marker-icon-2x.png',
-  iconUrl: '/leaflet/marker-icon.png',
-  shadowUrl: '/leaflet/marker-shadow.png',
-});
-
-
 const getPinIcon = (isVerified: boolean, isHovered: boolean) => {
   const hoverClass = isHovered ? 'animate-pulse' : '';
   const iconMarkup = renderToStaticMarkup(
