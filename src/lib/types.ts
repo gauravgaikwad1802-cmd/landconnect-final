@@ -7,12 +7,31 @@ export type User = {
   email: string;
 };
 
+export type DocumentType = 
+  | '7/12 Extract' 
+  | '8A Extract' 
+  | 'Property Card' 
+  | 'Sale Deed' 
+  | 'Mutation Certificate'
+  | 'Encumbrance Certificate' 
+  | 'Survey Map' 
+  | 'Land Measurement Report'
+  | 'Soil Health Card' 
+  | 'Water Availability Report' 
+  | 'Environmental Clearance'
+  | 'NA Order' 
+  | 'Gram Panchayat NOC';
+
 export type LandDocument = {
   id: string;
   landId: string;
   name: string;
   url: string; 
-  type: 'Title Deed' | 'Govt Record' | 'Soil Report';
+  type: DocumentType;
+  status: 'Pending' | 'Approved' | 'Rejected';
+  fraudScore?: 'Low' | 'Medium' | 'High';
+  uploadedAt: string;
+  analysis?: DocumentVerificationOutput;
 }
 
 export type LandListing = {
