@@ -74,19 +74,19 @@ export default function MarketplacePage() {
   return (
     <div className="grid flex-1 items-start gap-4 lg:grid-cols-3 xl:grid-cols-5">
       <div className="grid auto-rows-max items-start gap-4 lg:col-span-1 xl:col-span-1">
-        <Card>
-          <CardHeader>
-            <CardTitle>Filters</CardTitle>
+        <Card className="border-primary/20 bg-primary/5">
+          <CardHeader className="pb-4">
+            <CardTitle className="text-lg">Discovery Filters</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-6">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="verified-only" className="flex flex-col gap-1">
-                <span className="flex items-center gap-1 font-semibold">
-                  <ShieldCheck className="h-4 w-4 text-green-600" />
+            <div className="flex items-center justify-between p-3 rounded-lg border bg-background shadow-sm transition-all hover:border-primary/50">
+              <Label htmlFor="verified-only" className="flex flex-col gap-1 cursor-pointer">
+                <span className="flex items-center gap-1 font-bold text-primary">
+                  <ShieldCheck className="h-4 w-4" />
                   Verified Only
                 </span>
-                <span className="font-normal leading-snug text-muted-foreground text-xs">
-                  Only show properties with approved government records.
+                <span className="font-normal leading-snug text-muted-foreground text-[10px]">
+                  Government approved records only.
                 </span>
               </Label>
               <Switch
@@ -94,43 +94,49 @@ export default function MarketplacePage() {
                 aria-label="Verified Only"
                 checked={showVerifiedOnly}
                 onCheckedChange={setShowVerifiedOnly}
+                className="data-[state=checked]:bg-primary"
               />
             </div>
             <Separator />
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" className="w-full justify-between">
-                  Sort by: {sortOption} <ChevronDown className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                {(
-                  [
-                    'Best Match',
-                    'Price: Low to High',
-                    'Price: High to Low',
-                    'Highest Sustainability',
-                    'Best Soil Fertility',
-                  ] as SortOption[]
-                ).map((option) => (
-                  <DropdownMenuItem
-                    key={option}
-                    onClick={() => setSortOption(option)}
-                  >
-                    {option}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <div className="space-y-2">
+              <Label className="text-[10px] uppercase tracking-wider font-bold text-muted-foreground">Order By</Label>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" className="w-full justify-between">
+                    {sortOption} <ChevronDown className="h-4 w-4 opacity-50" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  {(
+                    [
+                      'Best Match',
+                      'Price: Low to High',
+                      'Price: High to Low',
+                      'Highest Sustainability',
+                      'Best Soil Fertility',
+                    ] as SortOption[]
+                  ).map((option) => (
+                    <DropdownMenuItem
+                      key={option}
+                      onClick={() => setSortOption(option)}
+                    >
+                      {option}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
           </CardContent>
         </Card>
-        <ScrollArea className="h-[calc(100vh-16rem)]">
+        <ScrollArea className="h-[calc(100vh-20rem)]">
           <div className="space-y-4 pr-4">
+            <p className="text-[10px] text-muted-foreground px-1">Showing {filteredAndSortedListings.length} listings</p>
             {filteredAndSortedListings.map((listing) => (
               <Card
                 key={listing.id}
                 onMouseEnter={() => setHoveredListingId(listing.id)}
                 onMouseLeave={() => setHoveredListingId(null)}
+                className="group transition-all hover:border-primary/50 hover:shadow-md"
               >
                 <CardContent className="p-4">
                   <div className="flex items-center gap-2 mb-2">
@@ -150,21 +156,23 @@ export default function MarketplacePage() {
                     )}
                     <Badge variant="outline">{listing.purpose}</Badge>
                   </div>
-                  <h3 className="font-semibold text-lg hover:text-primary transition-colors">
+                  <h3 className="font-bold text-md leading-tight group-hover:text-primary transition-colors">
                     <Link href={`/marketplace/${listing.id}`}>{listing.title}</Link>
                   </h3>
-                  <p className="text-sm text-muted-foreground flex items-center gap-1">
-                    <Icons.location className="h-3 w-3" />
-                    {`${listing.village}, ${listing.district}`}
-                  </p>
-                  <p className="font-semibold text-xl mt-2">
-                    ₹{listing.price.toLocaleString('en-IN')}
-                  </p>
+                  <div className="flex items-center justify-between mt-2">
+                    <p className="text-xs text-muted-foreground flex items-center gap-1">
+                      <Icons.location className="h-3 w-3" />
+                      {`${listing.village}, ${listing.district}`}
+                    </p>
+                    <p className="font-bold text-md text-primary">
+                      ₹{(listing.price / 100000).toFixed(1)}L
+                    </p>
+                  </div>
                 </CardContent>
                 <CardFooter className="p-4 pt-0">
-                  <Button asChild size="sm" className="w-full">
+                  <Button asChild size="sm" variant="ghost" className="w-full text-[10px] h-8 group-hover:bg-primary group-hover:text-primary-foreground">
                     <Link href={`/marketplace/${listing.id}`}>
-                      View Details
+                      View Full Details
                     </Link>
                   </Button>
                 </CardFooter>
@@ -174,7 +182,7 @@ export default function MarketplacePage() {
         </ScrollArea>
       </div>
 
-      <div className="sticky top-16 h-[calc(100vh-8rem)] rounded-xl overflow-hidden shadow-md lg:col-span-2 xl:col-span-4">
+      <div className="sticky top-16 h-[calc(100vh-8rem)] rounded-xl overflow-hidden shadow-inner border lg:col-span-2 xl:col-span-4">
         <MapDisplay
           listings={filteredAndSortedListings}
           hoveredListingId={hoveredListingId}
