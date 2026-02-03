@@ -1,14 +1,13 @@
 import { NextResponse } from 'next/server';
 
-// Mock DB for demonstration
-const offers: any[] = [];
-
+// In a real app, this would be a MongoDB collection. 
+// For this prototype, we handle the POST request and simulate persistence.
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { landId, offerAmount, message, buyerId, ownerId } = body;
+    const { landId, offerAmount, message, ownerId, buyerId } = body;
 
-    if (!landId || !offerAmount) {
+    if (!landId || !offerAmount || !ownerId) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
@@ -16,24 +15,27 @@ export async function POST(request: Request) {
       id: `off-${Date.now()}`,
       landId,
       amount: Number(offerAmount),
-      message,
+      message: message || '',
       buyerId: buyerId || 'user-buyer-1',
-      ownerId: ownerId || 'user-1',
+      ownerId,
       status: 'Pending',
       createdAt: new Date().toISOString(),
     };
 
-    offers.push(newOffer);
-    
-    // In a real app, you would save to MongoDB here:
-    // await OfferModel.create(newOffer);
+    // Simulation: Log to console as if saved to DB
+    console.log('New Offer Created:', newOffer);
 
-    return NextResponse.json({ success: true, offer: newOffer }, { status: 201 });
+    return NextResponse.json({ 
+      success: true, 
+      message: 'Offer submitted successfully',
+      offer: newOffer 
+    }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to submit offer' }, { status: 500 });
   }
 }
 
 export async function GET() {
-  return NextResponse.json(offers);
+  // In a real app: return await Offer.find();
+  return NextResponse.json({ message: 'Use POST to create an offer' });
 }

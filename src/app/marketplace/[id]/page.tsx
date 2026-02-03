@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { landListings } from '@/lib/data';
-import { notFound, useParams } from 'next/navigation';
+import { notFound, useParams, useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import {
   Card,
@@ -45,6 +45,7 @@ const MapDisplay = dynamic(() => import('@/components/map-display'), {
 
 export default function LandDetailPage() {
   const params = useParams();
+  const router = useRouter();
   const { id } = params;
   const { toast } = useToast();
   
@@ -90,6 +91,11 @@ export default function LandDetailPage() {
     } finally {
       setIsFavoriting(false);
     }
+  };
+
+  const handleCompare = () => {
+    // Navigate to compare page with the current ID as a starting point
+    router.push(`/compare?ids=${listing.id}`);
   };
 
   return (
@@ -201,10 +207,8 @@ export default function LandDetailPage() {
                 {isFavoriting ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Bookmark className="mr-2 h-4 w-4" />}
                 Add to Favorites
               </Button>
-              <Button variant="outline" className="w-full justify-start" asChild>
-                <Link href="/compare">
-                    <GitCompare className="mr-2 h-4 w-4" /> Compare Land
-                </Link>
+              <Button variant="outline" className="w-full justify-start" onClick={handleCompare}>
+                <GitCompare className="mr-2 h-4 w-4" /> Compare Land
               </Button>
                <Button variant="outline" className="w-full justify-start" onClick={handleDownloadPdf}>
                 <Download className="mr-2 h-4 w-4" /> Download PDF Report
@@ -247,6 +251,7 @@ export default function LandDetailPage() {
           <div>
             <p className="text-lg font-medium">Virtual Tour Engine Loading...</p>
             <p className="text-muted-foreground">Integrating 360° panorama for "{listing.title}"</p>
+            <p className="text-xs text-muted-foreground mt-4 italic">Placeholder for immersive spatial view.</p>
           </div>
           <Button variant="outline" onClick={() => setTourOpen(false)}>Close Preview</Button>
         </div>

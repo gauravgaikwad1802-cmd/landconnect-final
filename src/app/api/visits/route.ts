@@ -3,9 +3,9 @@ import { NextResponse } from 'next/server';
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { landId, visitDate, buyerId, ownerId } = body;
+    const { landId, visitDate, ownerId, buyerId } = body;
 
-    if (!landId || !visitDate) {
+    if (!landId || !visitDate || !ownerId) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
@@ -14,15 +14,18 @@ export async function POST(request: Request) {
       landId,
       visitDate,
       buyerId: buyerId || 'user-buyer-1',
-      ownerId: ownerId || 'user-1',
+      ownerId,
       status: 'Pending',
       createdAt: new Date().toISOString(),
     };
 
-    // In a real app, save to MongoDB:
-    // await SiteVisitModel.create(newVisit);
+    console.log('Site Visit Requested:', newVisit);
 
-    return NextResponse.json({ success: true, visit: newVisit }, { status: 201 });
+    return NextResponse.json({ 
+      success: true, 
+      message: 'Visit requested successfully',
+      visit: newVisit 
+    }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to request visit' }, { status: 500 });
   }

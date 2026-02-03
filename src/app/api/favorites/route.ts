@@ -5,14 +5,17 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { landId, userId } = body;
 
-    if (!landId) {
-      return NextResponse.json({ error: 'Land ID is required' }, { status: 400 });
+    if (!landId || !userId) {
+      return NextResponse.json({ error: 'Land ID and User ID are required' }, { status: 400 });
     }
 
-    // Simulate saving favorite
-    console.log(`Land ${landId} added to favorites for user ${userId}`);
+    // Simulate saving to a "Favorites" collection in MongoDB
+    console.log(`Land ${landId} favorited by user ${userId}`);
 
-    return NextResponse.json({ success: true, message: 'Added to favorites' });
+    return NextResponse.json({ 
+      success: true, 
+      message: 'Property added to favorites' 
+    });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to update favorites' }, { status: 500 });
   }

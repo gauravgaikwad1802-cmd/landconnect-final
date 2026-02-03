@@ -1,4 +1,7 @@
-import React from 'react';
+'use client';
+
+import React, { useMemo } from 'react';
+import { useSearchParams } from 'next/navigation';
 import {
   Card,
   CardContent,
@@ -21,47 +24,73 @@ import { Check, X } from 'lucide-react';
 import { Icons } from '@/components/icons';
 
 export default function ComparePage() {
-  const listingsToCompare = [
-    landListings.find(l => l.id === 'LND001'),
-    landListings.find(l => l.id === 'LND002'),
-    landListings.find(l => l.id === 'LND004'),
-  ].filter(Boolean); // Filter out any undefined if IDs don't match
+  const searchParams = useSearchParams();
+  const idsParam = searchParams.get('ids');
+
+  // Parse IDs from search params or default to a set of realistic listings
+  const compareIds = useMemo(() => {
+    if (idsParam) {
+      return idsParam.split(',').filter(Boolean);
+    }
+    // Default selection for preview if no IDs provided
+    return ['LND001', 'LND002', 'LND004'];
+  }, [idsParam]);
+
+  const listingsToCompare = useMemo(() => {
+    return compareIds
+      .map(id => landListings.find(l => l.id === id))
+      .filter(Boolean);
+  }, [compareIds]);
 
   const features = [
     { label: 'Price', key: 'price', format: (v: number) => `₹${v.toLocaleString('en-IN')}` },
     { label: 'Size (Acres)', key: 'area' },
     { label: 'Purpose', key: 'purpose' },
-    { label: 'Verified Listing', key: 'verified', format: (v: boolean) => v ? <Check className="text-green-600" /> : <X className="text-red-600" /> },
-    { label: 'Soil Fertility', key: 'soilFertility', group: 'Soil Profile' },
+    { label: 'Verified Listing', key: 'verified', format: (v: boolean) => v ? <Check className="text-green-600 h-4 w-4 mx-auto" /> : <X className="text-red-600 h-4 w-4 mx-auto" /> },
+    { label: 'Soil Fertility', key: 'soilFertility', group: 'Soil Profile', format: (v: number) => `${v}/100` },
     { label: 'Soil pH', key: 'soilPH' },
     { label: 'Water Availability', key: 'waterAvailability', group: 'Water & Environment' },
-    { label: 'Sustainability Score', key: 'sustainabilityScore', group: 'Sustainability' },
+    { label: 'Sustainability Score', key: 'sustainabilityScore', group: 'Sustainability', format: (v: number) => `${v}/100` },
   ];
 
-  const getNestedValue = (obj: any, path: string) => path.split('.').reduce((o, k) => (o || {})[k], obj);
+  const getNestedValue = (obj: any, path: string) => {
+    if (!obj) return 'N/A';
+    return path.split('.').reduce((o, k) => (o || {})[k], obj);
+  };
+
+  if (listingsToCompare.length === 0) {
+    return (
+      <div className="container mx-auto p-12 text-center">
+        <h2 className="text-2xl font-bold mb-4">No properties selected for comparison</h2>
+        <Button asChild><Link href="/marketplace">Back to Marketplace</Link></Button>
+      </div>
+    );
+  }
 
   return (
-    <div className="container mx-auto">
+    <div className="container mx-auto py-8">
       <Card>
         <CardHeader>
           <CardTitle className="text-2xl">Compare Land Listings</CardTitle>
           <CardDescription>
-            View a side-by-side comparison of your selected properties.
+            View a side-by-side comparison of metrics and data points.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <Table className="min-w-full">
+            <Table className="min-w-full border">
               <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[200px] sticky left-0 bg-background z-10">Feature</TableHead>
+                <TableRow className="bg-muted/30">
+                  <TableHead className="w-[200px] sticky left-0 bg-background z-10 border-r">Feature</TableHead>
                   {listingsToCompare.map(listing => (
                     listing && (
-                        <TableHead key={listing.id} className="w-[300px]">
-                            <div className="flex flex-col items-center text-center">
-                                <div className="w-[200px] h-[125px] bg-muted rounded-lg mb-2 flex items-center justify-center"><Icons.logo className="h-12 w-12 text-muted-foreground"/></div>
-                                <p className="font-bold text-foreground">{listing.title}</p>
-                                <p className="text-xs text-muted-foreground">{`${listing.village}, ${listing.district}`}</p>
+                        <TableHead key={listing.id} className="min-w-[250px] text-center p-4">
+                            <div className="flex flex-col items-center">
+                                <div className="w-full h-24 bg-muted rounded-lg mb-2 flex items-center justify-center">
+                                  <Icons.logo className="h-8 w-8 text-muted-foreground opacity-50"/>
+                                </div>
+                                <p className="font-bold text-foreground text-sm line-clamp-2">{listing.title}</p>
+                                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{listing.district}, {listing.state}</p>
                             </div>
                         </TableHead>
                     )
@@ -72,22 +101,24 @@ export default function ComparePage() {
                 {features.map((feature, index) => {
                   const isNewGroup = feature.group && (index === 0 || features[index - 1].group !== feature.group);
                   return (
-                    <React.Fragment key={feature.key}>
+                    <React.Fragment key={`${feature.key}-${index}`}>
                       {isNewGroup && (
                         <TableRow>
-                          <TableCell colSpan={listingsToCompare.length + 1} className="font-bold text-primary bg-muted/50 sticky left-0 z-10">
+                          <TableCell colSpan={listingsToCompare.length + 1} className="font-bold text-primary bg-primary/5 sticky left-0 z-10 py-2">
                             {feature.group}
                           </TableCell>
                         </TableRow>
                       )}
-                      <TableRow>
-                        <TableCell className="font-medium sticky left-0 bg-background z-10">{feature.label}</TableCell>
+                      <TableRow className="hover:bg-muted/20">
+                        <TableCell className="font-medium sticky left-0 bg-background z-10 border-r">{feature.label}</TableCell>
                         {listingsToCompare.map(listing => {
                           if (!listing) return <TableCell key={Math.random()}></TableCell>;
                           const value = getNestedValue(listing, feature.key);
                           return (
-                            <TableCell key={listing.id} className="text-center">
-                              {feature.format ? feature.format(value) : value}
+                            <TableCell key={`${listing.id}-${feature.key}`} className="text-center border-l">
+                              <span className="text-sm">
+                                {feature.format ? feature.format(value) : value}
+                              </span>
                             </TableCell>
                           );
                         })}
@@ -95,13 +126,13 @@ export default function ComparePage() {
                     </React.Fragment>
                   )
                 })}
-                 <TableRow>
-                    <TableCell className="font-medium sticky left-0 bg-background z-10"></TableCell>
+                 <TableRow className="bg-muted/10">
+                    <TableCell className="font-medium sticky left-0 bg-background z-10 border-r"></TableCell>
                      {listingsToCompare.map(listing => (
                         listing && (
-                            <TableCell key={listing.id} className="text-center">
-                               <Button asChild>
-                                  <Link href={`/marketplace/${listing.id}`}>View Details</Link>
+                            <TableCell key={`actions-${listing.id}`} className="text-center p-4 border-l">
+                               <Button asChild size="sm" variant="outline" className="w-full">
+                                  <Link href={`/marketplace/${listing.id}`}>Details</Link>
                                </Button>
                             </TableCell>
                         )
@@ -112,6 +143,11 @@ export default function ComparePage() {
           </div>
         </CardContent>
       </Card>
+      <div className="mt-6 flex justify-end">
+        <Button variant="ghost" asChild>
+          <Link href="/marketplace">Add more to compare</Link>
+        </Button>
+      </div>
     </div>
   );
 }
