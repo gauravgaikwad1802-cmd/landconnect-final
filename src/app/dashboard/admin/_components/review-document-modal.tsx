@@ -9,6 +9,7 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { LandListing, LandDocument } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import { Check, Shield, TriangleAlert, X, Eye, FileText, Download, ShieldCheck, AlertCircle } from 'lucide-react';
