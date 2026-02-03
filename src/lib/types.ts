@@ -5,6 +5,10 @@ export type User = {
   name: string;
   avatarUrl: string;
   email: string;
+  rating?: number;
+  reviewCount?: number;
+  isVerifiedSeller?: boolean;
+  responseTime?: string;
 };
 
 export type DocumentType = 
@@ -34,6 +38,13 @@ export type LandDocument = {
   analysis?: DocumentVerificationOutput;
 }
 
+export type ClimateRisk = {
+  flood: number;
+  drought: number;
+  heatStress: number;
+  groundwater: 'Stable' | 'Depleting' | 'Critical';
+};
+
 export type LandListing = {
   id: string;
   title: string;
@@ -53,7 +64,7 @@ export type LandListing = {
   lat: number;
   lng: number;
   documents?: LandDocument[];
-  documentAnalysis?: DocumentVerificationOutput;
+  climateRisk?: ClimateRisk;
 };
 
 export type Offer = {
@@ -64,7 +75,7 @@ export type Offer = {
     amount: number;
     message?: string;
     status: 'Pending' | 'Accepted' | 'Rejected' | 'Countered';
-    createdAt: string; // ISO date string
+    createdAt: string; 
     counterOfferAmount?: number;
 };
   
@@ -73,7 +84,7 @@ export type SiteVisit = {
     landId: string;
     buyerId: string;
     ownerId: string;
-    visitDate: string; // ISO date string
+    visitDate: string;
     status: 'Pending' | 'Approved' | 'Declined';
     createdAt: string;
 };
@@ -86,6 +97,16 @@ export type DocumentRequest = {
     status: 'Pending' | 'Approved' | 'Declined';
     createdAt: string;
 }
+
+export type Notification = {
+  id: string;
+  userId: string;
+  title: string;
+  message: string;
+  type: 'Offer' | 'Visit' | 'System' | 'Verification';
+  read: boolean;
+  createdAt: string;
+};
 
 export type NavItem = {
   title: string;
