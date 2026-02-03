@@ -15,6 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { LandListing } from '@/lib/types';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { Loader2 } from 'lucide-react';
 
 interface MakeOfferModalProps {
   isOpen: boolean;
@@ -29,10 +30,10 @@ export function MakeOfferModal({
 }: MakeOfferModalProps) {
   const [offerAmount, setOfferAmount] = useState('');
   const [message, setMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = () => {
-    // Basic validation
+  const handleSubmit = async () => {
     if (!offerAmount || Number(offerAmount) <= 0) {
       toast({
         variant: 'destructive',
@@ -42,20 +43,37 @@ export function MakeOfferModal({
       return;
     }
 
-    // Here you would typically call an API to submit the offer
-    console.log({
-      landId: listing.id,
-      offerAmount: Number(offerAmount),
-      message,
-    });
+    setIsLoading(true);
+    try {
+      const response = await fetch('/api/offers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          landId: listing.id,
+          offerAmount: Number(offerAmount),
+          message,
+          ownerId: listing.owner.id,
+        }),
+      });
 
-    toast({
-      title: 'Offer Submitted!',
-      description: `Your offer of ₹${Number(
-        offerAmount
-      ).toLocaleString('en-IN')} has been sent to the owner.`,
-    });
-    onOpenChange(false);
+      if (!response.ok) throw new Error('Failed to submit');
+
+      toast({
+        title: 'Offer Submitted!',
+        description: `Your offer of ₹${Number(offerAmount).toLocaleString('en-IN')} has been sent to ${listing.owner.name}.`,
+      });
+      onOpenChange(false);
+      setOfferAmount('');
+      setMessage('');
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Submission Failed',
+        description: 'There was an error sending your offer. Please try again.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -107,7 +125,8 @@ export function MakeOfferModal({
         </div>
         <DialogFooter>
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-          <Button type="submit" onClick={handleSubmit}>
+          <Button type="submit" onClick={handleSubmit} disabled={isLoading}>
+            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Submit Offer
           </Button>
         </DialogFooter>

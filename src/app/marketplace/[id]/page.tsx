@@ -23,27 +23,36 @@ import {
   Handshake,
   CalendarCheck,
   FileText,
+  Loader2,
 } from 'lucide-react';
 import Link from 'next/link';
+import { useToast } from '@/hooks/use-toast';
 
 import { MakeOfferModal } from './_components/make-offer-modal';
 import { RequestVisitModal } from './_components/request-visit-modal';
 import { RequestDocsModal } from './_components/request-docs-modal';
-
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 
 const MapDisplay = dynamic(() => import('@/components/map-display'), {
   ssr: false,
   loading: () => <div className="h-64 bg-muted animate-pulse" />,
 });
 
-
 export default function LandDetailPage() {
   const params = useParams();
   const { id } = params;
+  const { toast } = useToast();
   
   const [isOfferModalOpen, setOfferModalOpen] = useState(false);
   const [isVisitModalOpen, setVisitModalOpen] = useState(false);
   const [isDocsModalOpen, setDocsModalOpen] = useState(false);
+  const [isTourOpen, setTourOpen] = useState(false);
+  const [isFavoriting, setIsFavoriting] = useState(false);
 
   const listing = landListings.find((l) => l.id === id);
 
@@ -52,7 +61,35 @@ export default function LandDetailPage() {
   }
 
   const handleDownloadPdf = () => {
+    toast({
+      title: "Generating Report",
+      description: "Your detailed land report is being generated...",
+    });
     window.open(`/api/lands/${listing.id}/report/pdf`, '_blank');
+  };
+
+  const handleAddToFavorites = async () => {
+    setIsFavoriting(true);
+    try {
+      const res = await fetch('/api/favorites', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ landId: listing.id, userId: 'user-buyer-1' }),
+      });
+      if (!res.ok) throw new Error();
+      toast({
+        title: "Added to Favorites",
+        description: "The property has been saved to your activity dashboard.",
+      });
+    } catch (e) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Failed to save favorite.",
+      });
+    } finally {
+      setIsFavoriting(false);
+    }
   };
 
   return (
@@ -160,8 +197,9 @@ export default function LandDetailPage() {
 
           <Card>
             <CardContent className="pt-6 space-y-2">
-               <Button variant="outline" className="w-full justify-start">
-                <Bookmark className="mr-2 h-4 w-4" /> Add to Favorites
+               <Button variant="outline" className="w-full justify-start" onClick={handleAddToFavorites} disabled={isFavoriting}>
+                {isFavoriting ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Bookmark className="mr-2 h-4 w-4" />}
+                Add to Favorites
               </Button>
               <Button variant="outline" className="w-full justify-start" asChild>
                 <Link href="/compare">
@@ -171,7 +209,7 @@ export default function LandDetailPage() {
                <Button variant="outline" className="w-full justify-start" onClick={handleDownloadPdf}>
                 <Download className="mr-2 h-4 w-4" /> Download PDF Report
               </Button>
-               <Button variant="outline" className="w-full justify-start">
+               <Button variant="outline" className="w-full justify-start" onClick={() => setTourOpen(true)}>
                 <Eye className="mr-2 h-4 w-4" /> View Virtual Tour
               </Button>
             </CardContent>
@@ -196,6 +234,24 @@ export default function LandDetailPage() {
     <MakeOfferModal isOpen={isOfferModalOpen} onOpenChange={setOfferModalOpen} listing={listing} />
     <RequestVisitModal isOpen={isVisitModalOpen} onOpenChange={setVisitModalOpen} listing={listing} />
     <RequestDocsModal isOpen={isDocsModalOpen} onOpenChange={setDocsModalOpen} listing={listing} />
+    
+    <Dialog open={isTourOpen} onOpenChange={setTourOpen}>
+      <DialogContent className="max-w-4xl h-[60vh] flex flex-col items-center justify-center text-center">
+        <DialogHeader>
+          <DialogTitle>Virtual 360° Tour Preview</DialogTitle>
+        </DialogHeader>
+        <div className="flex-1 flex flex-col items-center justify-center gap-4">
+          <div className="w-32 h-32 rounded-full bg-primary/10 flex items-center justify-center animate-pulse">
+            <Eye className="h-12 w-12 text-primary" />
+          </div>
+          <div>
+            <p className="text-lg font-medium">Virtual Tour Engine Loading...</p>
+            <p className="text-muted-foreground">Integrating 360° panorama for "{listing.title}"</p>
+          </div>
+          <Button variant="outline" onClick={() => setTourOpen(false)}>Close Preview</Button>
+        </div>
+      </DialogContent>
+    </Dialog>
     </>
   );
 }

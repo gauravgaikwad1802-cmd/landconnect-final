@@ -11,7 +11,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { LandListing } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
-import { FileText, ShieldCheck } from 'lucide-react';
+import { FileText, Loader2, ShieldCheck } from 'lucide-react';
+import { useState } from 'react';
 
 interface RequestDocsModalProps {
   isOpen: boolean;
@@ -24,19 +25,37 @@ export function RequestDocsModal({
   onOpenChange,
   listing,
 }: RequestDocsModalProps) {
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = () => {
-    // Here you would typically call an API to request documents
-    console.log({
-      landId: listing.id,
-    });
+  const handleSubmit = async () => {
+    setIsLoading(true);
+    try {
+      const response = await fetch('/api/documents/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          landId: listing.id,
+          ownerId: listing.owner.id,
+        }),
+      });
 
-    toast({
-      title: 'Request Sent!',
-      description: `Your request to view documents for "${listing.title}" has been sent.`,
-    });
-    onOpenChange(false);
+      if (!response.ok) throw new Error('Failed');
+
+      toast({
+        title: 'Request Sent!',
+        description: `Your request to view documents for "${listing.title}" has been sent.`,
+      });
+      onOpenChange(false);
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Request Failed',
+        description: 'Something went wrong. Please try again.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -58,7 +77,8 @@ export function RequestDocsModal({
         </div>
         <DialogFooter>
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-          <Button type="submit" onClick={handleSubmit}>
+          <Button type="submit" onClick={handleSubmit} disabled={isLoading}>
+            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Confirm Request
           </Button>
         </DialogFooter>

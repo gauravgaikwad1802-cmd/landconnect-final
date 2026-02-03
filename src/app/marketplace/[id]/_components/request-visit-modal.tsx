@@ -14,7 +14,7 @@ import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
-import { CalendarIcon } from 'lucide-react';
+import { CalendarIcon, Loader2 } from 'lucide-react';
 import { format } from 'date-fns';
 
 interface RequestVisitModalProps {
@@ -29,9 +29,10 @@ export function RequestVisitModal({
   listing,
 }: RequestVisitModalProps) {
   const [date, setDate] = useState<Date | undefined>(new Date());
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!date) {
       toast({
         variant: 'destructive',
@@ -41,17 +42,34 @@ export function RequestVisitModal({
       return;
     }
 
-    // Here you would typically call an API to submit the request
-    console.log({
-      landId: listing.id,
-      visitDate: date.toISOString(),
-    });
+    setIsLoading(true);
+    try {
+      const response = await fetch('/api/visits', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          landId: listing.id,
+          visitDate: date.toISOString(),
+          ownerId: listing.owner.id,
+        }),
+      });
 
-    toast({
-      title: 'Visit Requested!',
-      description: `Your request to visit on ${format(date, 'PPP')} has been sent to the owner.`,
-    });
-    onOpenChange(false);
+      if (!response.ok) throw new Error('Failed to request');
+
+      toast({
+        title: 'Visit Requested!',
+        description: `Your request to visit on ${format(date, 'PPP')} has been sent to the owner.`,
+      });
+      onOpenChange(false);
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Request Failed',
+        description: 'Unable to schedule visit. Please try again.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -90,7 +108,8 @@ export function RequestVisitModal({
         </div>
         <DialogFooter>
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-          <Button type="submit" onClick={handleSubmit}>
+          <Button type="submit" onClick={handleSubmit} disabled={isLoading}>
+            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Submit Request
           </Button>
         </DialogFooter>
