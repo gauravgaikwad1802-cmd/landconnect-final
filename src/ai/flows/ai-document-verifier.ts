@@ -10,7 +10,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const DocumentVerificationInputSchema = z.object({
+const DocumentVerificationInputSchema = z.object({
   documentDataUri: z
     .string()
     .describe(
@@ -19,7 +19,7 @@ export const DocumentVerificationInputSchema = z.object({
 });
 export type DocumentVerificationInput = z.infer<typeof DocumentVerificationInputSchema>;
 
-export const DocumentVerificationOutputSchema = z.object({
+const DocumentVerificationOutputSchema = z.object({
   isFormatValid: z
     .boolean()
     .describe(
