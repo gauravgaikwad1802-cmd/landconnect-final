@@ -18,10 +18,9 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { landListings as initialLandListings } from '@/lib/data';
-import { CheckCircle, FileText, XCircle, ShieldCheck, AlertCircle, FileSearch } from 'lucide-react';
-import Link from 'next/link';
+import { ShieldCheck, AlertCircle, FileSearch, CheckCircle2, XCircle } from 'lucide-react';
 import { ReviewDocumentModal } from './_components/review-document-modal'; 
-import { LandListing, LandDocument } from '@/lib/types';
+import { LandListing, DocumentType } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 
@@ -39,12 +38,12 @@ export default function AdminPortalPage() {
   const handleDocStatusChange = (listingId: string, docId: string, status: 'Approved' | 'Rejected') => {
     setListings(prev => prev.map(l => {
       if (l.id === listingId) {
-        const updatedDocs = l.documents?.map(d => d.id === docId ? { ...d, status } : d);
+        const updatedDocs = l.documents?.map(d => d.id === docId ? { ...d, status } : d) || [];
         
         // Logic: Verified if 7/12, 8A, and Sale Deed are approved
-        const approvedTypes = updatedDocs?.filter(d => d.status === 'Approved').map(d => d.type) || [];
+        const approvedTypes = updatedDocs.filter(d => d.status === 'Approved').map(d => d.type);
         const isVerified = ['7/12 Extract', '8A Extract', 'Sale Deed'].every(type => 
-          approvedTypes.includes(type as any)
+          approvedTypes.includes(type as DocumentType)
         );
 
         return { 
@@ -86,7 +85,7 @@ export default function AdminPortalPage() {
               <Card className="px-4 py-2 flex items-center gap-2">
                 <AlertCircle className="h-5 w-5 text-yellow-600" />
                 <div className="text-sm">
-                  <p className="font-bold">{listings.filter(l => !l.verified && l.documents?.length).length}</p>
+                  <p className="font-bold">{listings.filter(l => !l.verified && (l.documents?.length || 0) > 0).length}</p>
                   <p className="text-[10px] text-muted-foreground uppercase">Review Required</p>
                 </div>
               </Card>
@@ -95,19 +94,19 @@ export default function AdminPortalPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Queue by Property</CardTitle>
+          <CardTitle>Verification Queue</CardTitle>
           <CardDescription>
-            Properties require 7/12, 8A, and Sale Deed approval for full verification.
+            Listings require <strong>7/12 Extract, 8A Extract, and Sale Deed</strong> approval for a "Government Verified" badge.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Property Listing</TableHead>
+                <TableHead>Property</TableHead>
                 <TableHead>Owner</TableHead>
                 <TableHead>Location</TableHead>
-                <TableHead>Compliance Status</TableHead>
+                <TableHead>Compliance</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -116,8 +115,8 @@ export default function AdminPortalPage() {
                 <TableRow key={listing.id}>
                   <TableCell className="font-medium">
                      <div className="flex flex-col">
-                        <span className="hover:underline cursor-pointer">{listing.title}</span>
-                        <span className="text-[10px] font-mono text-muted-foreground uppercase">{listing.id}</span>
+                        <span>{listing.title}</span>
+                        <span className="text-[10px] text-muted-foreground uppercase">{listing.id}</span>
                      </div>
                   </TableCell>
                   <TableCell>
@@ -132,7 +131,7 @@ export default function AdminPortalPage() {
                    </TableCell>
                   <TableCell className="text-right">
                     <Button variant="outline" size="sm" onClick={() => handleReviewClick(listing)}>
-                      <FileSearch className="mr-2 h-4 w-4" /> Review Documents
+                      <FileSearch className="mr-2 h-4 w-4" /> Review
                     </Button>
                   </TableCell>
                 </TableRow>

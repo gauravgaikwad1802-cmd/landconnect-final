@@ -21,7 +21,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { ChevronDown, ListFilter, MapPin } from 'lucide-react';
+import { ChevronDown, ListFilter, MapPin, ShieldCheck } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -65,7 +65,6 @@ export default function MarketplacePage() {
         listings.sort((a, b) => b.soilFertility - a.soilFertility);
         break;
       default:
-        // 'Best Match' or default case
         break;
     }
 
@@ -82,9 +81,12 @@ export default function MarketplacePage() {
           <CardContent className="grid gap-6">
             <div className="flex items-center justify-between">
               <Label htmlFor="verified-only" className="flex flex-col gap-1">
-                <span>Verified Only</span>
-                <span className="font-normal leading-snug text-muted-foreground">
-                  Show only government-verified listings.
+                <span className="flex items-center gap-1 font-semibold">
+                  <ShieldCheck className="h-4 w-4 text-green-600" />
+                  Verified Only
+                </span>
+                <span className="font-normal leading-snug text-muted-foreground text-xs">
+                  Only show properties with approved government records.
                 </span>
               </Label>
               <Switch
@@ -141,7 +143,7 @@ export default function MarketplacePage() {
                         Verified
                       </Badge>
                     ) : (
-                      <Badge variant="secondary">
+                      <Badge variant="secondary" className="opacity-70">
                         <Icons.unverified className="mr-1 h-3 w-3" />
                         Unverified
                       </Badge>
@@ -158,10 +160,6 @@ export default function MarketplacePage() {
                   <p className="font-semibold text-xl mt-2">
                     ₹{listing.price.toLocaleString('en-IN')}
                   </p>
-                   <div className="mt-2 text-xs text-muted-foreground flex justify-between">
-                      <span>Soil: {listing.soilFertility}/100</span>
-                       <span>Sust. Score: {listing.sustainabilityScore}/100</span>
-                  </div>
                 </CardContent>
                 <CardFooter className="p-4 pt-0">
                   <Button asChild size="sm" className="w-full">

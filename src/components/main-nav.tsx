@@ -10,7 +10,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { Button } from './ui/button';
-import { Menu } from 'lucide-react';
+import { Menu, ShieldCheck } from 'lucide-react';
 
 export function MainNav() {
   const pathname = usePathname();
@@ -18,7 +18,11 @@ export function MainNav() {
   const navItems = [
     { href: '/dashboard', label: 'Dashboard' },
     { href: '/marketplace', label: 'Marketplace' },
-    { href: '/verified-lands', label: 'Verified Lands' },
+    { 
+      href: '/verified-lands', 
+      label: 'Verified Lands', 
+      icon: <ShieldCheck className="h-4 w-4 text-green-600 mr-1" /> 
+    },
     { href: '/ai-center', label: 'AI Center' },
     { href: '/investment-analyzer', label: 'Investment Analyzer' },
     { href: '/compare', label: 'Compare' },
@@ -54,10 +58,11 @@ export function MainNav() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'text-muted-foreground hover:text-foreground',
+                  'text-muted-foreground hover:text-foreground flex items-center',
                   pathname === item.href && 'text-foreground'
                 )}
               >
+                {item.icon}
                 {item.label}
               </Link>
             ))}
@@ -77,12 +82,13 @@ export function MainNav() {
             key={item.href}
             href={item.href}
             className={cn(
-              'transition-colors hover:text-foreground',
+              'transition-colors hover:text-foreground flex items-center',
               pathname.startsWith(item.href)
                 ? 'text-foreground'
                 : 'text-muted-foreground'
             )}
           >
+            {item.icon}
             {item.label}
           </Link>
         ))}
