@@ -1,7 +1,7 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { landListings } from '@/lib/data';
-import { notFound, useParams, useRouter } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import {
   Card,
@@ -28,7 +28,6 @@ import {
   AlertTriangle,
   Sprout,
   Star,
-  CheckCircle2,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
@@ -52,7 +51,6 @@ const MapDisplay = dynamic(() => import('@/components/map-display'), {
 
 export default function LandDetailPage() {
   const params = useParams();
-  const router = useRouter();
   const { id } = params;
   const { toast } = useToast();
   
@@ -63,6 +61,7 @@ export default function LandDetailPage() {
   const [isFavoriting, setIsFavoriting] = useState(false);
   const [isAnalyzingCrops, setIsAnalyzingCrops] = useState(false);
   const [cropAdvice, setCropAdvice] = useState<any>(null);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const listing = landListings.find((l) => l.id === id);
 
@@ -70,12 +69,41 @@ export default function LandDetailPage() {
     notFound();
   }
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
+    setIsDownloading(true);
     toast({
       title: "Generating Report",
-      description: "Your detailed land report is being generated...",
+      description: "Preparing your professional land intelligence report...",
     });
-    window.open(`/api/lands/${listing.id}/report/pdf`, '_blank');
+
+    try {
+      const response = await fetch(`/api/lands/${listing.id}/report/pdf`);
+      if (!response.ok) throw new Error('Generation failed');
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      const safeTitle = listing.title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+      link.download = `LandReport_${safeTitle}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+
+      toast({
+        title: "Download Complete",
+        description: "Land report has been saved to your device.",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Download Failed",
+        description: "There was an error generating your PDF report.",
+      });
+    } finally {
+      setIsDownloading(false);
+    }
   };
 
   const runCropAnalysis = async () => {
@@ -369,8 +397,9 @@ export default function LandDetailPage() {
                   <GitCompare className="mr-2 h-4 w-4" /> Compare Land
                 </Link>
               </Button>
-               <Button variant="outline" className="w-full justify-start" onClick={handleDownloadPdf}>
-                <Download className="mr-2 h-4 w-4" /> Download PDF Report
+               <Button variant="outline" className="w-full justify-start" onClick={handleDownloadPdf} disabled={isDownloading}>
+                {isDownloading ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Download className="mr-2 h-4 w-4" />}
+                Download PDF Report
               </Button>
                <Button variant="outline" className="w-full justify-start" onClick={() => setTourOpen(true)}>
                 <Eye className="mr-2 h-4 w-4" /> View Virtual Tour
